@@ -21,15 +21,15 @@ def hash_password(password: str) -> str:
 def load_users() -> dict:
     """Load users from database"""
     if USERS_DB.exists():
-        with open(USERS_DB, 'r') as f:
+        with open(USERS_DB, 'r', encoding='utf-8') as f:
             return json.load(f)
     return {}
 
 
 def save_users(users: dict):
     """Save users to database"""
-    with open(USERS_DB, 'w') as f:
-        json.dump(users, f, indent=2)
+    with open(USERS_DB, 'w', encoding='utf-8') as f:
+        json.dump(users, f, indent=2, ensure_ascii=False)
 
 
 def register_user(username: str, email: str, password: str) -> tuple[bool, str]:
@@ -88,15 +88,15 @@ def login_user(username: str, password: str) -> tuple[bool, str]:
 def load_history() -> dict:
     """Load analysis history from database"""
     if HISTORY_DB.exists():
-        with open(HISTORY_DB, 'r') as f:
+        with open(HISTORY_DB, 'r', encoding='utf-8') as f:
             return json.load(f)
     return {}
 
 
 def save_history(history: dict):
     """Save analysis history to database"""
-    with open(HISTORY_DB, 'w') as f:
-        json.dump(history, f, indent=2)
+    with open(HISTORY_DB, 'w', encoding='utf-8') as f:
+        json.dump(history, f, indent=2, ensure_ascii=False)
 
 
 def add_to_history(username: str, text: str, results: dict) -> bool:
